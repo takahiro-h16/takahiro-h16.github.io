@@ -1,7 +1,7 @@
 ---
 title: "Laminar Flow Library"
 subtitle: "Verified exact and numerical solutions (in progress)"
-description: "[DRAFT] A Python library of fully developed laminar flows — exact solutions, finite-volume solutions, and the checks that tie them together. Work in progress."
+description: "A Python library of fully developed laminar flows — exact solutions, finite-volume solutions, and the checks that tie them together. Work in progress."
 date: 2026-12-22
 categories: [Fluid mechanics, Numerical methods, Python, In progress]
 image: laminar-flow-library/pipe-startup-poster.jpg
@@ -13,13 +13,13 @@ resources:
 **Takahiro Hikida** | Independent project · Fall 2026 – present
 
 ::: {.callout-note appearance="simple"}
-**Status: in progress.** [DRAFT] This page shows verified results from a Python library under development.
+**Status: in progress.** This page shows verified results from a Python library under development.
 It is not an interactive app yet. Code is available on request.
 :::
 
 ## 1. Goal and assumptions
 
-[DRAFT] One or two sentences: why build a library of exact laminar solutions, and how it leads to the cylinder study (Section 4).
+Drag and lift on a body come from the flow around it, so before predicting forces I started by building and verifying the simplest flows that have exact solutions: fully developed laminar flow in channels, pipes, and annuli, and classical potential flows. My long-term goal is a tool that estimates drag and lift from the fluid, size, and shape of a body for my own build projects; the next step toward it (Section 4) is to compare potential and viscous flow past a cylinder and quantify why viscosity turns d'Alembert's zero drag into a finite drag.
 
 All flows on this page share the same assumptions:
 
@@ -27,13 +27,13 @@ All flows on this page share the same assumptions:
 - laminar, fully developed, unidirectional flow (velocity has one component and depends only on the cross-section and time);
 - impulsive start: the driving pressure gradient or wall motion is switched on at $t = 0$.
 
-[DRAFT] Under these assumptions, the convective term vanishes exactly, and the momentum equation becomes a linear diffusion equation:
+Under these assumptions, the convective term vanishes exactly, and the momentum equation becomes a linear diffusion equation:
 
 $$
 \rho \frac{\partial u}{\partial t} = G + \mu \nabla^2 u, \qquad G = -\frac{dp}{dx}.
 $$ {#eq-diffusion}
 
-[DRAFT] The Reynolds number does not appear in @eq-diffusion. It is used only to flag when the laminar solution would no longer be realistic.
+The Reynolds number does not appear in @eq-diffusion. It is used only to flag when the laminar solution would no longer be realistic.
 
 ## 2. Flows
 
@@ -44,7 +44,7 @@ $$ {#eq-diffusion}
   <source src="laminar-flow-library/pipe-startup.mp4" type="video/mp4">
 </video>
 
-[DRAFT] Water in a 10 mm pipe, mean velocity 1 cm/s. Left: velocity profile (numerical, orange; steady exact solution, dashed). Middle: side view with dye lines. Right: cross-section.
+Water in a 10 mm pipe, mean velocity 1 cm/s. Left: velocity profile (numerical, orange; steady exact solution, dashed). Middle: side view with dye lines. Right: cross-section.
 
 ### 2.2 Taylor–Couette flow: spin-up of the inner cylinder
 
@@ -53,7 +53,7 @@ $$ {#eq-diffusion}
   <source src="laminar-flow-library/taylor-couette-spinup.mp4" type="video/mp4">
 </video>
 
-[DRAFT] Water between cylinders of radius 20 mm and 25 mm; the inner cylinder starts rotating at 0.5 rad/s. Right: top view with dye lines released along a radius.
+Water between cylinders of radius 20 mm and 25 mm; the inner cylinder starts rotating at 0.5 rad/s. Right: top view with dye lines released along a radius.
 
 ### 2.3 Potential flow around a cylinder: sweeping the circulation
 
@@ -62,26 +62,26 @@ $$ {#eq-diffusion}
   <source src="laminar-flow-library/circulation-sweep.mp4" type="video/mp4">
 </video>
 
-[DRAFT] Each frame is a separate steady solution, not a time evolution. As the clockwise circulation grows, the two stagnation points move together, merge at $|\Gamma| = 4\pi U a$, and leave the surface.
+Each frame is a separate steady solution, not a time evolution. As the clockwise circulation grows, the two stagnation points move together, merge at $|\Gamma| = 4\pi U a$, and leave the surface.
 
 ## 3. Verification
 
-[DRAFT] One sentence on what "verified" means here: the finite-volume solution is compared with the exact or series solution of the same equations.
+One sentence on what "verified" means here: the finite-volume solution is compared with the exact or series solution of the same equations.
 
 ### 3.1 Friction factor
 
 The Darcy friction factor $f$ and the Reynolds number based on the hydraulic diameter $D_h$ give a constant $f\,Re$ for each laminar cross-section.
 
-| Geometry | W/H | f·Re (exact) | f·Re (numerical) | grid | known exact limit |
+| Geometry | $W/H$ | $f\,Re$ (exact) | $f\,Re$ (numerical) | grid | known exact limit |
 |---|---|---|---|---|---|
 | Circular pipe | – | 64.000 | 63.984 | 64 cells | 64 |
 | Parallel plates | – | 96.000 | 95.953 | 64 cells | 96 |
-| Rectangular duct | 1 | 56.908 | 56.695 | 32 × 32 | – |
-| Rectangular duct | 2 | 62.192 | 62.039 | 32 × 64 | – |
-| Rectangular duct | 4 | 72.931 | 72.774 | 32 × 128 | – |
-| Rectangular duct | 8 | 82.339 | 82.170 | 32 × 256 | – |
-| Rectangular duct | 16 | 88.525 | 88.349 | 32 × 512 | – |
-| Rectangular duct | 10⁴ (≈ ∞) | 95.987 | – | – | 96 |
+| Rectangular duct | 1 | 56.908 | 56.695 | $32 \times 32$ | – |
+| Rectangular duct | 2 | 62.192 | 62.039 | $32 \times 64$ | – |
+| Rectangular duct | 4 | 72.931 | 72.774 | $32 \times 128$ | – |
+| Rectangular duct | 8 | 82.339 | 82.170 | $32 \times 256$ | – |
+| Rectangular duct | 16 | 88.525 | 88.349 | $32 \times 512$ | – |
+| Rectangular duct | $10^4$ ($\approx \infty$) | 95.987 | – | – | 96 |
 
 : $f\,Re_{D_h}$ for laminar flow. Exact = closed form (pipe, plates) or series solution (duct). Numerical = finite-volume solution. {#tbl-fre}
 
@@ -91,22 +91,22 @@ The Darcy friction factor $f$ and the Reynolds number based on the hydraulic dia
 
 | Case | steady error, coarsest → finest grid | observed order | transient max error (grid, steps) |
 |---|---|---|---|
-| Plane Poiseuille | 3.91e-03 → 1.53e-05 (n = 16–256) | 2.00 | 2.4e-04 (n = 64, 4000 steps) |
-| Pipe (Hagen-Poiseuille) | 9.77e-04 → 3.81e-06 (n = 16–256) | 2.00 | 1.0e-04 (n = 64, 4000 steps) |
-| Annulus, axial (moving core) | 1.65e-03 → 6.91e-06 (n = 16–256) | 1.98 | 2.2e-03 (n = 64, 4000 steps) |
-| Circular Couette | 1.66e-04 → 6.61e-07 (n = 16–256) | 1.99 | 2.1e-03 (n = 64, 4000 steps) |
-| Rotating container | 1.73e-15 → 5.65e-14 (n = 16–256) | exact to round-off | 2.7e-03 (n = 64, 4000 steps) |
-| Square duct | 2.40e-02 → 4.09e-04 (n = 8–64) | 1.96 | 7.2e-04 (n = 48, 4000 steps) |
+| Plane Poiseuille | $3.91 \times 10^{-3}$ → $1.53 \times 10^{-5}$ ($n = 16$–$256$) | 2.00 | $2.4 \times 10^{-4}$ ($n = 64$, 4000 steps) |
+| Pipe (Hagen-Poiseuille) | $9.77 \times 10^{-4}$ → $3.81 \times 10^{-6}$ ($n = 16$–$256$) | 2.00 | $1.0 \times 10^{-4}$ ($n = 64$, 4000 steps) |
+| Annulus, axial (moving core) | $1.65 \times 10^{-3}$ → $6.91 \times 10^{-6}$ ($n = 16$–$256$) | 1.98 | $2.2 \times 10^{-3}$ ($n = 64$, 4000 steps) |
+| Circular Couette | $1.66 \times 10^{-4}$ → $6.61 \times 10^{-7}$ ($n = 16$–$256$) | 1.99 | $2.1 \times 10^{-3}$ ($n = 64$, 4000 steps) |
+| Rotating container | $1.73 \times 10^{-15}$ → $5.65 \times 10^{-14}$ ($n = 16$–$256$) | exact to round-off | $2.7 \times 10^{-3}$ ($n = 64$, 4000 steps) |
+| Square duct | $2.40 \times 10^{-2}$ → $4.09 \times 10^{-4}$ ($n = 8$–$64$) | 1.96 | $7.2 \times 10^{-4}$ ($n = 48$, 4000 steps) |
 
-: Errors are max |numerical − exact| divided by the maximum of the steady solution. Transient errors compare the impulsive start with the eigenfunction-series exact solution over all saved frames. For the duct, n is the number of cells across the short side. {#tbl-convergence}
+: Errors are $\max\lvert u_\text{numerical} - u_\text{exact}\rvert$ divided by the maximum of the steady solution. Transient errors compare the impulsive start with the eigenfunction-series exact solution over all saved frames. For the duct, $n$ is the number of cells across the short side. {#tbl-convergence}
 
 ![Steady error versus grid spacing. All cases follow the expected second-order slope.](laminar-flow-library/grid-convergence.png){#fig-convergence width=80%}
 
-[DRAFT] One or two sentences interpreting @fig-convergence (why second order; why the rotating container is exact).
+The error falls as $h^2$ because the spatial discretization uses second-order central differences, so halving the cell size reduces the error by a factor of four. The rotating container (rigid-body rotation, $v_\theta = \Omega r$) is reproduced to round-off because its exact profile is linear in $r$, and a second-order scheme with linear ghost-cell extrapolation has no truncation error for a linear profile — the same reason plane Couette flow is exact.
 
 ## 4. Next step
 
-[DRAFT] Research 1: viscous flow around a circular cylinder (CFD) compared with the potential-flow solution in Section 2.3 — surface pressure, separation, and why the drag is not zero.
+Research 1: viscous flow around a circular cylinder (CFD) compared with the potential-flow solution in Section 2.3 — surface pressure, separation, and why the drag is not zero.
 
 ## 5. Methods
 
@@ -118,5 +118,5 @@ The Darcy friction factor $f$ and the Reynolds number based on the hydraulic dia
 - Automated tests (pytest): 196 tests covering exact solutions, observed order of accuracy, time-step dependence, limits, and force balances.
 
 ::: {.callout-note appearance="simple"}
-[DRAFT] Implemented with Claude Code (Anthropic). Physics decisions, verification design, and interpretation are my own.
+Implemented with Claude Code (Anthropic). Physics decisions, verification design, and interpretation are my own.
 :::
