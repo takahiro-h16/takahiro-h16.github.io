@@ -9,9 +9,7 @@
   {
     "listing": "/projects.html",
     "items": [
-      "/ja/projects/laminar-flow-library.html",
       "/projects/laminar-flow-library.html",
-      "/ja/projects/espi-resonant-modes.html",
       "/projects/espi-resonant-modes.html"
     ]
   }
