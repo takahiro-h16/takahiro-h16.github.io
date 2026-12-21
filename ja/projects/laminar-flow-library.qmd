@@ -1,0 +1,116 @@
+---
+title: "層流ライブラリ"
+subtitle: "検証済みの厳密解と数値解（進行中）"
+description: "[DRAFT] 完全発達した層流の厳密解・有限体積法の解と、その検証をまとめた Python ライブラリ。進行中。"
+date: 2026-12-22
+categories: [流体力学, 数値計算, Python, 進行中]
+image: ../../projects/laminar-flow-library/pipe-startup-poster.jpg
+---
+
+**Takahiro Hikida** | 個人プロジェクト · 2026 年秋–
+
+::: {.callout-note appearance="simple"}
+**状態：進行中。** [DRAFT] 開発中の Python ライブラリの検証済みの結果を載せています。まだインタラクティブなアプリではありません。コードは希望があれば共有します。
+:::
+
+## 1. 目的と前提
+
+[DRAFT] 層流の厳密解のライブラリを作る理由と、円柱の研究（4 節）へのつながりを 1〜2 文で。
+
+このページの流れは、すべて同じ前提に立ちます。
+
+- 連続体、非圧縮、ニュートン流体、物性一定
+- 層流、完全発達、一方向流（速度は 1 成分で、断面の座標と時間だけの関数）
+- 急発進：$t = 0$ で圧力勾配または壁の運動を一斉にかける
+
+[DRAFT] この前提では対流項が厳密に消え、運動量の式は線形の拡散方程式になります。
+
+$$
+\rho \frac{\partial u}{\partial t} = G + \mu \nabla^2 u, \qquad G = -\frac{dp}{dx}
+$$ {#eq-diffusion}
+
+[DRAFT] @eq-diffusion にレイノルズ数は入りません。Re は、層流解が現実に保たれるかの目安にだけ使います。
+
+## 2. 流れ
+
+### 2.1 円管流れの立ち上がり
+
+<video controls muted loop playsinline preload="metadata" width="100%"
+       poster="../../projects/laminar-flow-library/pipe-startup-poster.jpg">
+  <source src="../../projects/laminar-flow-library/pipe-startup.mp4" type="video/mp4">
+</video>
+
+[DRAFT] 直径 10 mm の円管の水、平均流速 1 cm/s。左：速度分布（橙が数値解、破線が定常の厳密解）。中：側面図と染料線。右：断面。
+
+### 2.2 Taylor–Couette 流れ：内筒のスピンアップ
+
+<video controls muted loop playsinline preload="metadata" width="100%"
+       poster="../../projects/laminar-flow-library/taylor-couette-spinup-poster.jpg">
+  <source src="../../projects/laminar-flow-library/taylor-couette-spinup.mp4" type="video/mp4">
+</video>
+
+[DRAFT] 半径 20 mm と 25 mm の円筒の間の水。内筒が 0.5 rad/s で回り始める。右：上から見た図と、半径方向に並べた染料線。
+
+### 2.3 円柱まわりのポテンシャル流：循環を変える
+
+<video controls muted loop playsinline preload="metadata" width="100%"
+       poster="../../projects/laminar-flow-library/circulation-sweep-poster.jpg">
+  <source src="../../projects/laminar-flow-library/circulation-sweep.mp4" type="video/mp4">
+</video>
+
+[DRAFT] 各フレームは別々の定常解で、時間発展ではありません。時計回りの循環を強めると 2 つのよどみ点が近づき、$|\Gamma| = 4\pi U a$ で合体して表面を離れます。
+
+## 3. 検証
+
+[DRAFT] ここでの「検証」の意味を 1 文で：同じ方程式の厳密解・級数解と、有限体積法の解を比べている。
+
+### 3.1 摩擦係数
+
+| 形状 | W/H | f·Re（厳密解） | f·Re（数値解） | 格子 | 既知の厳密な極限 |
+|---|---|---|---|---|---|
+| 円管 | – | 64.000 | 63.984 | 64 セル | 64 |
+| 平行平板 | – | 96.000 | 95.953 | 64 セル | 96 |
+| 矩形ダクト | 1 | 56.908 | 56.695 | 32 × 32 | – |
+| 矩形ダクト | 2 | 62.192 | 62.039 | 32 × 64 | – |
+| 矩形ダクト | 4 | 72.931 | 72.774 | 32 × 128 | – |
+| 矩形ダクト | 8 | 82.339 | 82.170 | 32 × 256 | – |
+| 矩形ダクト | 16 | 88.525 | 88.349 | 32 × 512 | – |
+| 矩形ダクト | 10⁴（≈ ∞） | 95.987 | – | – | 96 |
+
+: 層流の $f\,Re_{D_h}$（Darcy の摩擦係数、水力直径基準）。厳密解は閉形式（円管・平板）または級数解（ダクト）、数値解は有限体積法。 {#tbl-fre}
+
+![矩形ダクトの $f\,Re$ は、アスペクト比が大きくなると平行平板の値 96 に近づく。](../../projects/laminar-flow-library/fre-vs-aspect.png){#fig-fre width=80%}
+
+### 3.2 格子収束と非定常の誤差
+
+| ケース | 定常解の誤差（粗い格子 → 細かい格子） | 観測次数 | 非定常の最大誤差（格子、ステップ数） |
+|---|---|---|---|
+| 平面ポアズイユ | 3.91e-03 → 1.53e-05（n = 16–256） | 2.00 | 2.4e-04（n = 64、4000） |
+| 円管（Hagen–Poiseuille） | 9.77e-04 → 3.81e-06（n = 16–256） | 2.00 | 1.0e-04（n = 64、4000） |
+| 環状路の軸方向流（内筒が移動） | 1.65e-03 → 6.91e-06（n = 16–256） | 1.98 | 2.2e-03（n = 64、4000） |
+| 円形クエット | 1.66e-04 → 6.61e-07（n = 16–256） | 1.99 | 2.1e-03（n = 64、4000） |
+| 回転容器 | 1.73e-15 → 5.65e-14（n = 16–256） | 丸め誤差レベルで厳密 | 2.7e-03（n = 64、4000） |
+| 正方形ダクト | 2.40e-02 → 4.09e-04（n = 8–64） | 1.96 | 7.2e-04（n = 48、4000） |
+
+: 誤差は |数値解 − 厳密解| の最大値を定常解の最大値で割ったもの。非定常の誤差は、急発進を固有関数展開の厳密解と全フレームで比べたもの。ダクトの n は短い辺のセル数。 {#tbl-convergence}
+
+![定常解の誤差と格子間隔。どのケースも 2 次の傾きに従う。](../../projects/laminar-flow-library/grid-convergence.png){#fig-convergence width=80%}
+
+[DRAFT] @fig-convergence の解釈を 1〜2 文で（2 次になる理由、回転容器が厳密になる理由）。
+
+## 4. 次の段階
+
+[DRAFT] 研究 1：円柱まわりの粘性流（CFD）と、2.3 節のポテンシャル流の比較。表面の圧力、はく離、抗力が 0 にならない理由。
+
+## 5. 手法
+
+- セル中心の有限体積法。壁はゴーストセル（空間 2 次精度）
+- Crank–Nicolson 法。急発進では最初の数ステップを後退オイラー法にする
+- 固有関数展開による非定常の厳密解：正弦級数（平板）、ベッセル関数 $J_0$（円管）、$J_1$（回転容器）、$J_m$ と $Y_m$ の組み合わせ（環状路）、二重正弦級数（矩形ダクト）
+- 矩形ダクトの定常解は $\cosh$ の単一級数
+- ポテンシャル流は複素ポテンシャルの重ね合わせ
+- 自動テスト（pytest）196 件：厳密解との比較、精度の観測次数、時間刻みへの依存性、極限、力の釣り合い
+
+::: {.callout-note appearance="simple"}
+[DRAFT] 実装には Claude Code（Anthropic）を使用。物理の判断、検証の設計、結果の解釈は自分で行った。
+:::

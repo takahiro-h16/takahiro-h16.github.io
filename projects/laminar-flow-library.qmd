@@ -1,0 +1,122 @@
+---
+title: "Laminar Flow Library"
+subtitle: "Verified exact and numerical solutions (in progress)"
+description: "[DRAFT] A Python library of fully developed laminar flows — exact solutions, finite-volume solutions, and the checks that tie them together. Work in progress."
+date: 2026-12-22
+categories: [Fluid mechanics, Numerical methods, Python, In progress]
+image: laminar-flow-library/pipe-startup-poster.jpg
+resources:
+  - laminar-flow-library/*.mp4
+  - laminar-flow-library/*-poster.jpg
+---
+
+**Takahiro Hikida** | Independent project · Fall 2026 – present
+
+::: {.callout-note appearance="simple"}
+**Status: in progress.** [DRAFT] This page shows verified results from a Python library under development.
+It is not an interactive app yet. Code is available on request.
+:::
+
+## 1. Goal and assumptions
+
+[DRAFT] One or two sentences: why build a library of exact laminar solutions, and how it leads to the cylinder study (Section 4).
+
+All flows on this page share the same assumptions:
+
+- continuum, incompressible, Newtonian fluid with constant properties;
+- laminar, fully developed, unidirectional flow (velocity has one component and depends only on the cross-section and time);
+- impulsive start: the driving pressure gradient or wall motion is switched on at $t = 0$.
+
+[DRAFT] Under these assumptions, the convective term vanishes exactly, and the momentum equation becomes a linear diffusion equation:
+
+$$
+\rho \frac{\partial u}{\partial t} = G + \mu \nabla^2 u, \qquad G = -\frac{dp}{dx}.
+$$ {#eq-diffusion}
+
+[DRAFT] The Reynolds number does not appear in @eq-diffusion. It is used only to flag when the laminar solution would no longer be realistic.
+
+## 2. Flows
+
+### 2.1 Pipe flow: start-up from rest
+
+<video controls muted loop playsinline preload="metadata" width="100%"
+       poster="laminar-flow-library/pipe-startup-poster.jpg">
+  <source src="laminar-flow-library/pipe-startup.mp4" type="video/mp4">
+</video>
+
+[DRAFT] Water in a 10 mm pipe, mean velocity 1 cm/s. Left: velocity profile (numerical, orange; steady exact solution, dashed). Middle: side view with dye lines. Right: cross-section.
+
+### 2.2 Taylor–Couette flow: spin-up of the inner cylinder
+
+<video controls muted loop playsinline preload="metadata" width="100%"
+       poster="laminar-flow-library/taylor-couette-spinup-poster.jpg">
+  <source src="laminar-flow-library/taylor-couette-spinup.mp4" type="video/mp4">
+</video>
+
+[DRAFT] Water between cylinders of radius 20 mm and 25 mm; the inner cylinder starts rotating at 0.5 rad/s. Right: top view with dye lines released along a radius.
+
+### 2.3 Potential flow around a cylinder: sweeping the circulation
+
+<video controls muted loop playsinline preload="metadata" width="100%"
+       poster="laminar-flow-library/circulation-sweep-poster.jpg">
+  <source src="laminar-flow-library/circulation-sweep.mp4" type="video/mp4">
+</video>
+
+[DRAFT] Each frame is a separate steady solution, not a time evolution. As the clockwise circulation grows, the two stagnation points move together, merge at $|\Gamma| = 4\pi U a$, and leave the surface.
+
+## 3. Verification
+
+[DRAFT] One sentence on what "verified" means here: the finite-volume solution is compared with the exact or series solution of the same equations.
+
+### 3.1 Friction factor
+
+The Darcy friction factor $f$ and the Reynolds number based on the hydraulic diameter $D_h$ give a constant $f\,Re$ for each laminar cross-section.
+
+| Geometry | W/H | f·Re (exact) | f·Re (numerical) | grid | known exact limit |
+|---|---|---|---|---|---|
+| Circular pipe | – | 64.000 | 63.984 | 64 cells | 64 |
+| Parallel plates | – | 96.000 | 95.953 | 64 cells | 96 |
+| Rectangular duct | 1 | 56.908 | 56.695 | 32 × 32 | – |
+| Rectangular duct | 2 | 62.192 | 62.039 | 32 × 64 | – |
+| Rectangular duct | 4 | 72.931 | 72.774 | 32 × 128 | – |
+| Rectangular duct | 8 | 82.339 | 82.170 | 32 × 256 | – |
+| Rectangular duct | 16 | 88.525 | 88.349 | 32 × 512 | – |
+| Rectangular duct | 10⁴ (≈ ∞) | 95.987 | – | – | 96 |
+
+: $f\,Re_{D_h}$ for laminar flow. Exact = closed form (pipe, plates) or series solution (duct). Numerical = finite-volume solution. {#tbl-fre}
+
+![$f\,Re$ of a rectangular duct approaches the parallel-plate value 96 as the aspect ratio grows.](laminar-flow-library/fre-vs-aspect.png){#fig-fre width=80%}
+
+### 3.2 Grid convergence and transient error
+
+| Case | steady error, coarsest → finest grid | observed order | transient max error (grid, steps) |
+|---|---|---|---|
+| Plane Poiseuille | 3.91e-03 → 1.53e-05 (n = 16–256) | 2.00 | 2.4e-04 (n = 64, 4000 steps) |
+| Pipe (Hagen-Poiseuille) | 9.77e-04 → 3.81e-06 (n = 16–256) | 2.00 | 1.0e-04 (n = 64, 4000 steps) |
+| Annulus, axial (moving core) | 1.65e-03 → 6.91e-06 (n = 16–256) | 1.98 | 2.2e-03 (n = 64, 4000 steps) |
+| Circular Couette | 1.66e-04 → 6.61e-07 (n = 16–256) | 1.99 | 2.1e-03 (n = 64, 4000 steps) |
+| Rotating container | 1.73e-15 → 5.65e-14 (n = 16–256) | exact to round-off | 2.7e-03 (n = 64, 4000 steps) |
+| Square duct | 2.40e-02 → 4.09e-04 (n = 8–64) | 1.96 | 7.2e-04 (n = 48, 4000 steps) |
+
+: Errors are max |numerical − exact| divided by the maximum of the steady solution. Transient errors compare the impulsive start with the eigenfunction-series exact solution over all saved frames. For the duct, n is the number of cells across the short side. {#tbl-convergence}
+
+![Steady error versus grid spacing. All cases follow the expected second-order slope.](laminar-flow-library/grid-convergence.png){#fig-convergence width=80%}
+
+[DRAFT] One or two sentences interpreting @fig-convergence (why second order; why the rotating container is exact).
+
+## 4. Next step
+
+[DRAFT] Research 1: viscous flow around a circular cylinder (CFD) compared with the potential-flow solution in Section 2.3 — surface pressure, separation, and why the drag is not zero.
+
+## 5. Methods
+
+- Finite-volume discretization on cell centres, ghost cells for the walls (second order in space).
+- Crank–Nicolson time stepping with backward-Euler start-up steps for the impulsive start.
+- Exact transient solutions by eigenfunction expansion: sine series (plates), Bessel $J_0$ (pipe), $J_1$ (rotating container), $J_m$–$Y_m$ combinations (annulus), and a double sine series (rectangular duct).
+- Steady rectangular-duct solution as a single $\cosh$ series.
+- Potential flow by superposition of complex potentials.
+- Automated tests (pytest): 196 tests covering exact solutions, observed order of accuracy, time-step dependence, limits, and force balances.
+
+::: {.callout-note appearance="simple"}
+[DRAFT] Implemented with Claude Code (Anthropic). Physics decisions, verification design, and interpretation are my own.
+:::
