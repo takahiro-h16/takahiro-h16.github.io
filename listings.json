@@ -1,15 +1,18 @@
 [
   {
-    "listing": "/projects.html",
+    "listing": "/ja/projects.html",
     "items": [
-      "/ja/projects/espi-resonant-modes.html",
-      "/projects/espi-resonant-modes.html"
+      "/ja/projects/laminar-flow-library.html",
+      "/ja/projects/espi-resonant-modes.html"
     ]
   },
   {
-    "listing": "/ja/projects.html",
+    "listing": "/projects.html",
     "items": [
-      "/ja/projects/espi-resonant-modes.html"
+      "/ja/projects/laminar-flow-library.html",
+      "/projects/laminar-flow-library.html",
+      "/ja/projects/espi-resonant-modes.html",
+      "/projects/espi-resonant-modes.html"
     ]
   }
 ]
