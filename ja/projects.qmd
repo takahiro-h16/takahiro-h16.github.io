@@ -3,7 +3,7 @@ title: "プロジェクト"
 toc: false
 listing:
   # ja/projects/ 以下の .qmd が 1 枚ずつカードになる。
-  contents: projects
+  contents: "./projects/*.qmd"
   type: grid
   grid-columns: 2
   sort: "date desc"

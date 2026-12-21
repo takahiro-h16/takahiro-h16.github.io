@@ -2,8 +2,9 @@
 title: "Projects"
 toc: false
 listing:
-  # Every .qmd under projects/ becomes one card. Add a file -> add a card.
-  contents: projects
+  # Every .qmd directly in projects/ becomes one card. Add a file -> add a card.
+  # The leading "./" keeps ja/projects/ out of this list.
+  contents: "./projects/*.qmd"
   type: grid
   grid-columns: 2
   sort: "date desc"
