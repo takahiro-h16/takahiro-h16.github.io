@@ -66,7 +66,7 @@ Each frame is a separate steady solution, not a time evolution. As the clockwise
 
 ## 3. Verification
 
-One sentence on what "verified" means here: the finite-volume solution is compared with the exact or series solution of the same equations.
+The finite-volume solution is compared with the exact or series solution of the same equations.
 
 ### 3.1 Friction factor
 
