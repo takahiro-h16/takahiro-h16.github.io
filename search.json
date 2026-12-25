@@ -1,213 +1,17 @@
 [
   {
-    "objectID": "projects/laminar-flow-library.html",
-    "href": "projects/laminar-flow-library.html",
-    "title": "Laminar Flow Library",
-    "section": "",
-    "text": "Takahiro Hikida | Independent project · Fall 2026 – present"
-  },
-  {
-    "objectID": "projects/laminar-flow-library.html#goal-and-assumptions",
-    "href": "projects/laminar-flow-library.html#goal-and-assumptions",
-    "title": "Laminar Flow Library",
-    "section": "1. Goal and assumptions",
-    "text": "1. Goal and assumptions\nDrag and lift on a body come from the flow around it, so before predicting forces I started by building and verifying the simplest flows that have exact solutions: fully developed laminar flow in channels, pipes, and annuli, and classical potential flows. My long-term goal is a tool that estimates drag and lift from the fluid, size, and shape of a body for my own build projects; the next step toward it (Section 4) is to compare potential and viscous flow past a cylinder and quantify why viscosity turns d’Alembert’s zero drag into a finite drag.\nAll flows on this page share the same assumptions:\n\ncontinuum, incompressible, Newtonian fluid with constant properties;\nlaminar, fully developed, unidirectional flow (velocity has one component and depends only on the cross-section and time);\nimpulsive start: the driving pressure gradient or wall motion is switched on at \\(t = 0\\).\n\nUnder these assumptions, the convective term vanishes exactly, and the momentum equation becomes a linear diffusion equation:\n\\[\n\\rho \\frac{\\partial u}{\\partial t} = G + \\mu \\nabla^2 u, \\qquad G = -\\frac{dp}{dx}.\n\\tag{1}\\]\nThe Reynolds number does not appear in Equation 1. It is used only to flag when the laminar solution would no longer be realistic."
-  },
-  {
-    "objectID": "projects/laminar-flow-library.html#flows",
-    "href": "projects/laminar-flow-library.html#flows",
-    "title": "Laminar Flow Library",
-    "section": "2. Flows",
-    "text": "2. Flows\n\n2.1 Pipe flow: start-up from rest\n\n\n\nWater in a 10 mm pipe, mean velocity 1 cm/s. Left: velocity profile (numerical, orange; steady exact solution, dashed). Middle: side view with dye lines. Right: cross-section.\n\n\n2.2 Taylor–Couette flow: spin-up of the inner cylinder\n\n\n\nWater between cylinders of radius 20 mm and 25 mm; the inner cylinder starts rotating at 0.5 rad/s. Right: top view with dye lines released along a radius.\n\n\n2.3 Potential flow around a cylinder: sweeping the circulation\n\n\n\nEach frame is a separate steady solution, not a time evolution. As the clockwise circulation grows, the two stagnation points move together, merge at \\(|\\Gamma| = 4\\pi U a\\), and leave the surface."
-  },
-  {
-    "objectID": "projects/laminar-flow-library.html#verification",
-    "href": "projects/laminar-flow-library.html#verification",
-    "title": "Laminar Flow Library",
-    "section": "3. Verification",
-    "text": "3. Verification\nThe finite-volume solution is compared with the exact or series solution of the same equations.\n\n3.1 Friction factor\nThe Darcy friction factor \\(f\\) and the Reynolds number based on the hydraulic diameter \\(D_h\\) give a constant \\(f\\,Re\\) for each laminar cross-section.\n\n\n\nTable 1: \\(f\\,Re_{D_h}\\) for laminar flow. Exact = closed form (pipe, plates) or series solution (duct). Numerical = finite-volume solution.\n\n\n\n\n\n\n\n\n\n\n\n\n\nGeometry\n\\(W/H\\)\n\\(f\\,Re\\) (exact)\n\\(f\\,Re\\) (numerical)\ngrid\nknown exact limit\n\n\n\n\nCircular pipe\n–\n64.000\n63.984\n64 cells\n64\n\n\nParallel plates\n–\n96.000\n95.953\n64 cells\n96\n\n\nRectangular duct\n1\n56.908\n56.695\n\\(32 \\times 32\\)\n–\n\n\nRectangular duct\n2\n62.192\n62.039\n\\(32 \\times 64\\)\n–\n\n\nRectangular duct\n4\n72.931\n72.774\n\\(32 \\times 128\\)\n–\n\n\nRectangular duct\n8\n82.339\n82.170\n\\(32 \\times 256\\)\n–\n\n\nRectangular duct\n16\n88.525\n88.349\n\\(32 \\times 512\\)\n–\n\n\nRectangular duct\n\\(10^4\\) (\\(\\approx \\infty\\))\n95.987\n–\n–\n96\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: \\(f\\,Re\\) of a rectangular duct approaches the parallel-plate value 96 as the aspect ratio grows.\n\n\n\n\n\n3.2 Grid convergence and transient error\n\n\n\nTable 2: Errors are \\(\\max\\lvert u_\\text{numerical} - u_\\text{exact}\\rvert\\) divided by the maximum of the steady solution. Transient errors compare the impulsive start with the eigenfunction-series exact solution over all saved frames. For the duct, \\(n\\) is the number of cells across the short side.\n\n\n\n\n\n\n\n\n\n\n\nCase\nsteady error, coarsest → finest grid\nobserved order\ntransient max error (grid, steps)\n\n\n\n\nPlane Poiseuille\n\\(3.91 \\times 10^{-3}\\) → \\(1.53 \\times 10^{-5}\\) (\\(n = 16\\)–\\(256\\))\n2.00\n\\(2.4 \\times 10^{-4}\\) (\\(n = 64\\), 4000 steps)\n\n\nPipe (Hagen-Poiseuille)\n\\(9.77 \\times 10^{-4}\\) → \\(3.81 \\times 10^{-6}\\) (\\(n = 16\\)–\\(256\\))\n2.00\n\\(1.0 \\times 10^{-4}\\) (\\(n = 64\\), 4000 steps)\n\n\nAnnulus, axial (moving core)\n\\(1.65 \\times 10^{-3}\\) → \\(6.91 \\times 10^{-6}\\) (\\(n = 16\\)–\\(256\\))\n1.98\n\\(2.2 \\times 10^{-3}\\) (\\(n = 64\\), 4000 steps)\n\n\nCircular Couette\n\\(1.66 \\times 10^{-4}\\) → \\(6.61 \\times 10^{-7}\\) (\\(n = 16\\)–\\(256\\))\n1.99\n\\(2.1 \\times 10^{-3}\\) (\\(n = 64\\), 4000 steps)\n\n\nRotating container\n\\(1.73 \\times 10^{-15}\\) → \\(5.65 \\times 10^{-14}\\) (\\(n = 16\\)–\\(256\\))\nexact to round-off\n\\(2.7 \\times 10^{-3}\\) (\\(n = 64\\), 4000 steps)\n\n\nSquare duct\n\\(2.40 \\times 10^{-2}\\) → \\(4.09 \\times 10^{-4}\\) (\\(n = 8\\)–\\(64\\))\n1.96\n\\(7.2 \\times 10^{-4}\\) (\\(n = 48\\), 4000 steps)\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 2: Steady error versus grid spacing. All cases follow the expected second-order slope.\n\n\n\nThe error falls as \\(h^2\\) because the spatial discretization uses second-order central differences, so halving the cell size reduces the error by a factor of four. The rotating container (rigid-body rotation, \\(v_\\theta = \\Omega r\\)) is reproduced to round-off because its exact profile is linear in \\(r\\), and a second-order scheme with linear ghost-cell extrapolation has no truncation error for a linear profile — the same reason plane Couette flow is exact."
-  },
-  {
-    "objectID": "projects/laminar-flow-library.html#next-step",
-    "href": "projects/laminar-flow-library.html#next-step",
-    "title": "Laminar Flow Library",
-    "section": "4. Next step",
-    "text": "4. Next step\nResearch 1: viscous flow around a circular cylinder (CFD) compared with the potential-flow solution in Section 2.3 — surface pressure, separation, and why the drag is not zero."
-  },
-  {
-    "objectID": "projects/laminar-flow-library.html#methods",
-    "href": "projects/laminar-flow-library.html#methods",
-    "title": "Laminar Flow Library",
-    "section": "5. Methods",
-    "text": "5. Methods\n\nFinite-volume discretization on cell centres, ghost cells for the walls (second order in space).\nCrank–Nicolson time stepping with backward-Euler start-up steps for the impulsive start.\nExact transient solutions by eigenfunction expansion: sine series (plates), Bessel \\(J_0\\) (pipe), \\(J_1\\) (rotating container), \\(J_m\\)–\\(Y_m\\) combinations (annulus), and a double sine series (rectangular duct).\nSteady rectangular-duct solution as a single \\(\\cosh\\) series.\nPotential flow by superposition of complex potentials.\nAutomated tests (pytest): 196 tests covering exact solutions, observed order of accuracy, time-step dependence, limits, and force balances.\n\n\n\n\n\n\n\nImplemented with Claude Code (Anthropic). Physics decisions, verification design, and interpretation are my own."
-  },
-  {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "Takahiro Hikida",
-    "section": "",
-    "text": "I’m a mechanical engineering student, minoring in statistics, at Washington University in St. Louis, where I joined through a 3-2 program after studying physics and economics at Whitman College. Growing up around engineers and people in finance, I saw early that what gets built depends not only on physics, but on cost, capital, and scale. My goal is to work across that whole range, from how a single component behaves to how factories and industries decide what to make."
-  },
-  {
-    "objectID": "index.html#hello",
-    "href": "index.html#hello",
-    "title": "Takahiro Hikida",
-    "section": "",
-    "text": "I’m a mechanical engineering student, minoring in statistics, at Washington University in St. Louis, where I joined through a 3-2 program after studying physics and economics at Whitman College. Growing up around engineers and people in finance, I saw early that what gets built depends not only on physics, but on cost, capital, and scale. My goal is to work across that whole range, from how a single component behaves to how factories and industries decide what to make."
-  },
-  {
-    "objectID": "index.html#where-to-go-next",
-    "href": "index.html#where-to-go-next",
-    "title": "Takahiro Hikida",
-    "section": "Where to go next",
-    "text": "Where to go next\n\nProjects — what I am building right now.\nAbout — education, experience, skills, and a downloadable CV."
-  },
-  {
-    "objectID": "about.html",
-    "href": "about.html",
-    "title": "About",
-    "section": "",
-    "text": "Download CV (PDF)"
-  },
-  {
-    "objectID": "about.html#background",
-    "href": "about.html#background",
-    "title": "About",
-    "section": "Background",
-    "text": "Background\nI am a mechanical engineering student at Washington University in St. Louis, with a minor in statistics. Before that, I majored in physics and minored in economics at Whitman College. My experience spans experimental physics, optical interferometry and vibration analysis, as well as software engineering and business analysis in industry."
-  },
-  {
-    "objectID": "about.html#education",
-    "href": "about.html#education",
-    "title": "About",
-    "section": "Education",
-    "text": "Education\n\n\n\n\n\n\n\nPeriod\nDegree / Institution\n\n\n\n\nExpected May 2028\nB.S. in Mechanical Engineering, minor in Statistics, Washington University in St. Louis (GPA 4.00/4.0)\n\n\n2023–2026\nB.A. in Physics, minor in Economics, Whitman College, Walla Walla, WA (degree conferral expected May 2028; GPA 3.81/4.0; magna cum laude, expected May 2028; Academic Distinction for five consecutive semesters)"
-  },
-  {
-    "objectID": "about.html#experience",
-    "href": "about.html#experience",
-    "title": "About",
-    "section": "Experience",
-    "text": "Experience\n\nBusiness Development and Analysis Intern — CADDi Inc.\nTokyo, Japan · Summer 2026\n\nAnalyzed bottlenecks in the manufacturing industry — supply chains, miscommunication between sectors, and the resulting waste of resources and time.\nDesigned a new business plan, including cost and revenue analysis, and presented it to the company’s management.\n\n\n\nSoftware Engineer Intern — GA Technologies\nTokyo, Japan · Summer 2026\n\nCoded 3 new projects for software supporting M&A processes; debugged code based on daily feedback.\nPrototyped cost and customer analysis models in Ruby, R, and Python.\n\n\n\nESPI Lab Research Assistant — Whitman College\nWalla Walla, WA · Summer 2025\n\nBuilt and characterized a time-averaged ESPI (electronic speckle pattern interferometry) setup with LabVIEW and NI MAX acquisition to image the vibration modes of a metal hemisphere, a viola top plate, and a snare drumhead, with a preliminary test on a piano soundboard.\nCalibrated the reference-mirror piezo (about 58.1 nm/V) by fringe counting and bounded the laser coherence length (at least 2.5 m) so that large objects could be imaged.\nDerived the optimal piezo drive from the Moore–Skubal condition; the best experimental drive was about twice the prediction, and I proposed three testable explanations.\nRecorded 1,000+ interferogram images, identified nine hemisphere resonances (64–1614 Hz), and compared them with a collaborator’s COMSOL model (the four highest matched modes agreed within 10%).\nPresented the results at the Whitman College Undergraduate Conference and wrote a technical report (project page).\n\n\n\nJapanese Tutor — Whitman College\nWalla Walla, WA · 09/2024 – 05/2026\n\nTutored 20+ students in spoken Japanese and in building an intuitive understanding of complex grammar.\nTook part in cultural exchange events, volunteering in a sister-city high school exchange program."
-  },
-  {
-    "objectID": "about.html#leadership",
-    "href": "about.html#leadership",
-    "title": "About",
-    "section": "Leadership",
-    "text": "Leadership\n\nMen’s Soccer — Whitman College\nWalla Walla, WA · 09/2023 – 11/2025\n\nPlayed NCAA Division III varsity soccer, balancing 20+ hours per week of practice, travel, and games with a full academic course load.\nWon the Northwest Conference and qualified for the NCAA D3 Men’s Soccer National Tournament in the 2025/26 season."
-  },
-  {
-    "objectID": "about.html#skills",
-    "href": "about.html#skills",
-    "title": "About",
-    "section": "Skills",
-    "text": "Skills\n\nEngineering: SolidWorks CAD (parts and assemblies), manual machining (mill and end mills), statics and dynamics, thermo-fluids, ODE/PDE modeling\nProgramming & software: Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office Suite\nExperimental: ESPI interferometry, laser and optical alignment, piezo calibration, acoustic excitation, circuit assembly, oscilloscopes\nLaboratory — chemistry: basic wet chemistry, titration techniques\nEconomics: cost and revenue analysis, business planning, intermediate microeconomics and macroeconomics\nLanguages: Japanese (native), English (professional), German (elementary)"
-  },
-  {
-    "objectID": "about.html#interests",
-    "href": "about.html#interests",
-    "title": "About",
-    "section": "Interests",
-    "text": "Interests\nMechanical engineering, materials engineering, financial analysis, and business operations."
-  },
-  {
-    "objectID": "about.html#contact",
-    "href": "about.html#contact",
-    "title": "About",
-    "section": "Contact",
-    "text": "Contact\n\nEmail: hikida@wustl.edu\nGitHub: takahiro-h16\nLinkedIn: takahiro-hikida-92223135a"
-  },
-  {
-    "objectID": "ja/projects/espi-resonant-modes.html",
-    "href": "ja/projects/espi-resonant-modes.html",
-    "title": "時間平均 ESPI による共振モードの可視化",
-    "section": "",
-    "text": "Takahiro Hikida | 指導教員: Dr. Kurt Hoffman ウィットマンカレッジ物理学科 サマーリサーチ · 2025 年 6 月–8 月"
-  },
-  {
-    "objectID": "ja/projects/espi-resonant-modes.html#要旨",
-    "href": "ja/projects/espi-resonant-modes.html#要旨",
-    "title": "時間平均 ESPI による共振モードの可視化",
-    "section": "要旨",
-    "text": "要旨\n電子スペックルパターン干渉法（ESPI）を用いて、音響的に加振した物体の振動パターンを、 サイズと複雑さの順に可視化しました。対象は金属板（装置の特性評価）、金属半球、 ヴィオラの表板、スネアドラムのヘッド、そして予備実験としてピアノの響板です。 撮像の前に、レーザーのコヒーレンス長の下限を見積もり、参照ミラーのピエゾを較正し、 Moore と Skubal が導いた最適条件 \\(\\gamma T = 2.32\\) からピエゾの駆動条件を見積もりました。 半球では 64–1614 Hz に 9 つの共振が見られ、2 通りの設置で共通して観測された 6 つのうち 5 つは 3 Hz 以内で一致しました。有限要素（COMSOL）モデルと対応づけられた共振のうち、高次の 4 つは 10% 以内で一致した一方、最低次のシェルモードは 78% ずれていました。 ヴィオラでは約 200–1000 Hz のすべての周波数でパターンが見え、特に 9 つの周波数付近で強く応答しました。 駒の張力を変えても、再現性のある周波数シフトは見られませんでした。 ドラムヘッドは 0.1 V 前後の弱い駆動が必要で、非対称なモードを示しました。これはヘッドの張力が不均一であることと整合します。\n\n\n\n金属半球の共振モード（990.2 Hz、縦置き）"
-  },
-  {
-    "objectID": "ja/projects.html",
-    "href": "ja/projects.html",
-    "title": "プロジェクト",
-    "section": "",
-    "text": "いま作っているものの一覧です。\n\n\n\n\n\n\n\n\n\n\n\n\n\n層流ライブラリ\n\n\n\n流体力学\n\n数値計算\n\nPython\n\n進行中\n\n\n\n完全発達した層流を扱う Python ライブラリ。厳密解、有限体積法の解、そして両者を結びつける検証をまとめている。進行中。\n\n\n\n2026/12/22\n\n\n\n\n\n\n\n\n\n\n時間平均 ESPI による共振モードの可視化\n\n\n\n実験物理\n\n光学\n\n振動\n\nLabVIEW\n\n\n\n2025 年夏、ウィットマンカレッジでの研究。電子スペックルパターン干渉法で金属半球・ヴィオラ・ドラムヘッドの振動モードを撮像。\n\n\n\n2025/08/04\n\n\n\n\n\n\n一致なし"
-  },
-  {
-    "objectID": "ja/about.html",
-    "href": "ja/about.html",
-    "title": "プロフィール",
-    "section": "",
-    "text": "CV をダウンロード（PDF・英語）"
-  },
-  {
-    "objectID": "ja/about.html#経歴",
-    "href": "ja/about.html#経歴",
-    "title": "プロフィール",
-    "section": "経歴",
-    "text": "経歴\nワシントン大学セントルイス校で機械工学（学士課程）と統計学（副専攻）を学んでいます。前所属の ウィットマンカレッジでは物理学を専攻、経済学を副専攻しました。光干渉計測や振動解析といった実験物理に加え、 企業でのソフトウェア開発やビジネス分析の経験があります。"
-  },
-  {
-    "objectID": "ja/about.html#学歴",
-    "href": "ja/about.html#学歴",
-    "title": "プロフィール",
-    "section": "学歴",
-    "text": "学歴\n\n\n\n\n\n\n\n期間\n学位・学校\n\n\n\n\n2028 年 5 月 卒業予定\n機械工学学士（B.S.）、統計学副専攻、ワシントン大学セントルイス校（ミズーリ州セントルイス）（GPA 4.00/4.0）\n\n\n2023–2026\n物理学学士（B.A.）、経済学副専攻、ウィットマンカレッジ（ワシントン州ワラワラ）（学位授与は 2028 年 5 月予定、GPA 3.81/4.0、magna cum laude（2028 年 5 月授与予定）、5 学期連続で Academic Distinction）"
-  },
-  {
-    "objectID": "ja/about.html#職歴",
-    "href": "ja/about.html#職歴",
-    "title": "プロフィール",
-    "section": "職歴",
-    "text": "職歴\n\n事業開発・分析インターン — キャディ株式会社\n東京 · 2026 年夏\n\n製造業におけるボトルネック（サプライチェーン、部門間のコミュニケーション不全、 それに伴う資源と時間の浪費）を分析。\nコスト・収益分析を含む新規事業計画を立案し、経営陣にプレゼンテーション。\n\n\n\nソフトウェアエンジニアインターン — 株式会社GA technologies\n東京 · 2026 年夏\n\nM&A プロセスを支援するソフトウェアで、新規プロジェクト 3 件の開発を担当。 日々のフィードバックをもとにデバッグを行う。\nRuby・R・Python でコスト分析・顧客分析モデルのプロトタイプを作成。\n\n\n\nESPI 研究室 リサーチアシスタント — ウィットマンカレッジ\nワシントン州ワラワラ · 2025 年夏\n\n時間平均 ESPI（電子スペックルパターン干渉法）の装置を組み立てて特性を評価し、 LabVIEW と NI MAX で、金属半球・ヴィオラの表板・スネアドラムの膜の振動モードを撮影。 ピアノの響板でも予備的な測定を実施。\n干渉縞を数えて参照ミラーのピエゾを較正（約 58.1 nm/V）し、レーザーの可干渉距離が 2.5 m 以上あることを確認して、大きな対象物の撮影を可能にした。\nMoore–Skubal の条件からピエゾの最適な駆動を導出。実験で最もよかった駆動は予測の 約 2 倍で、その原因について検証可能な 3 つの仮説を提示。\n干渉画像を 1,000 枚以上撮影し、半球の共振を 9 つ（64–1614 Hz）特定。共同研究者の COMSOL モデルと比較し、対応がついた上位 4 モードは 10% 以内で一致。\nWhitman College Undergraduate Conference で発表し、技術レポートを執筆 （プロジェクトページ）。\n\n\n\n日本語チューター — ウィットマンカレッジ\nワシントン州ワラワラ · 2024 年 9 月 – 2026 年 5 月\n\n20 名以上の学生に、日本語の会話練習と文法の直感的な理解をサポート。\n文化交流イベントに参加し、姉妹都市の高校交流プログラムでボランティア。"
-  },
-  {
-    "objectID": "ja/about.html#リーダーシップ",
-    "href": "ja/about.html#リーダーシップ",
-    "title": "プロフィール",
-    "section": "リーダーシップ",
-    "text": "リーダーシップ\n\n男子サッカー部 — ウィットマンカレッジ\nワシントン州ワラワラ · 2023 年 9 月 – 2025 年 11 月\n\nNCAA Division III のサッカー部でプレー。週 20 時間以上の練習・遠征・試合と学業を両立。\n2025/26 シーズンに Northwest Conference で優勝し、NCAA D3 全国大会に出場。"
-  },
-  {
-    "objectID": "ja/about.html#スキル",
-    "href": "ja/about.html#スキル",
-    "title": "プロフィール",
-    "section": "スキル",
-    "text": "スキル\n\n工学: SolidWorks による CAD（部品・アセンブリ）、フライス盤とエンドミルでの加工、 静力学・動力学、熱流体、常微分・偏微分方程式によるモデル化\nプログラミング・ソフトウェア: Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office\n実験: 干渉計測（ESPI）、レーザー・光学系のアライメント、ピエゾの較正、音響加振、 回路組立、オシロスコープ\n実験（化学）: 基礎的なウェットケミストリー、滴定\n経済: コスト・収益分析、事業計画、中級ミクロ経済学・マクロ経済学\n言語: 日本語（ネイティブ）、英語（ビジネス）、ドイツ語（初級）"
-  },
-  {
-    "objectID": "ja/about.html#関心分野",
-    "href": "ja/about.html#関心分野",
-    "title": "プロフィール",
-    "section": "関心分野",
-    "text": "関心分野\n機械工学、材料工学、財務分析、事業運営。"
-  },
-  {
-    "objectID": "ja/about.html#連絡先",
-    "href": "ja/about.html#連絡先",
-    "title": "プロフィール",
-    "section": "連絡先",
-    "text": "連絡先\n\nメール: hikida@wustl.edu\nGitHub: takahiro-h16\nLinkedIn: takahiro-hikida-92223135a"
-  },
-  {
     "objectID": "ja/index.html",
     "href": "ja/index.html",
     "title": "Takahiro Hikida",
     "section": "",
-    "text": "ワシントン大学セントルイス校で機械工学を専攻し、統計学を副専攻としています。ウィットマンカレッジで 物理学と経済学を学んだのち、3-2 プログラムを通じて編入しました。エンジニアや金融に携わる人たちに 囲まれて育ち、何がつくられるかは物理だけでなく、コスト、資本、規模によっても決まることを早くから 目にしてきました。ひとつの部品がどう振る舞うかから、工場や産業が何をつくるかをどう決めるかまで、 その全体にまたがって仕事をすることが目標です。"
+    "text": "ワシントン大学セントルイス校で機械工学を専攻し、統計学を副専攻しています。ウィットマンカレッジで 物理学と経済学を学んだのち、3-2 プログラムを通じて編入しました。エンジニアや金融に携わる人たちに 囲まれて育ち、不可逆的なテクノロジーの発展、普及は実際に開発された技術そのものだけでなく、コスト、資本、規模によっても決まることを早くから 目にしてきました。研究開発や部品一つ一つの製造、検証といったミクロな要素から、工場や産業が何をつくるかをどう決めるかといったマクロな要素まで、 その全体にまたがって仕事をすることが目標です。"
   },
   {
     "objectID": "ja/index.html#こんにちは",
     "href": "ja/index.html#こんにちは",
     "title": "Takahiro Hikida",
     "section": "",
-    "text": "ワシントン大学セントルイス校で機械工学を専攻し、統計学を副専攻としています。ウィットマンカレッジで 物理学と経済学を学んだのち、3-2 プログラムを通じて編入しました。エンジニアや金融に携わる人たちに 囲まれて育ち、何がつくられるかは物理だけでなく、コスト、資本、規模によっても決まることを早くから 目にしてきました。ひとつの部品がどう振る舞うかから、工場や産業が何をつくるかをどう決めるかまで、 その全体にまたがって仕事をすることが目標です。"
+    "text": "ワシントン大学セントルイス校で機械工学を専攻し、統計学を副専攻しています。ウィットマンカレッジで 物理学と経済学を学んだのち、3-2 プログラムを通じて編入しました。エンジニアや金融に携わる人たちに 囲まれて育ち、不可逆的なテクノロジーの発展、普及は実際に開発された技術そのものだけでなく、コスト、資本、規模によっても決まることを早くから 目にしてきました。研究開発や部品一つ一つの製造、検証といったミクロな要素から、工場や産業が何をつくるかをどう決めるかといったマクロな要素まで、 その全体にまたがって仕事をすることが目標です。"
   },
   {
     "objectID": "ja/index.html#サイト案内",
@@ -259,11 +63,11 @@
     "text": "5. 手法\n\nセル中心の有限体積法。壁はゴーストセルで扱う（空間 2 次精度）\nCrank–Nicolson 法による時間積分。急発進では最初の数ステップを後退オイラー法にする\n固有関数展開による非定常の厳密解：正弦級数（平行平板）、ベッセル関数 \\(J_0\\)（円管）、\\(J_1\\)（回転容器）、\\(J_m\\) と \\(Y_m\\) の組み合わせ（環状路）、二重正弦級数（矩形ダクト）\n矩形ダクトの定常解は \\(\\cosh\\) の単一級数\nポテンシャル流は複素ポテンシャルの重ね合わせ\n自動テスト（pytest）196 件：厳密解との比較、精度の観測次数、時間刻みへの依存性、極限、力の釣り合い\n\n\n\n\n\n\n\n実装には Claude Code（Anthropic）を使用した。物理の判断、検証の設計、結果の解釈は自分で行った。"
   },
   {
-    "objectID": "projects.html",
-    "href": "projects.html",
-    "title": "Projects",
+    "objectID": "ja/projects.html",
+    "href": "ja/projects.html",
+    "title": "プロジェクト",
     "section": "",
-    "text": "A running list of things I am building.\n\n\n\n\n\n\n\n\n\n\n\n\n\nLaminar Flow Library\n\n\n\nFluid mechanics\n\nNumerical methods\n\nPython\n\nIn progress\n\n\n\nA Python library of fully developed laminar flows — exact solutions, finite-volume solutions, and the checks that tie them together. Work in progress.\n\n\n\nDec 22, 2026\n\n\n\n\n\n\n\n\n\n\nVisualizing Resonant Modes with Time-Averaged ESPI\n\n\n\nExperimental physics\n\nOptics\n\nVibration\n\nLabVIEW\n\n\n\nSummer 2025 research at Whitman College — imaging the vibration modes of a metal hemisphere, a viola, and a drumhead with electronic speckle pattern interferometry.\n\n\n\nAug 4, 2025\n\n\n\n\n\n\nNo matching items"
+    "text": "取り組みの一覧です。\n\n\n\n\n\n\n\n\n\n\n\n\n\n層流ライブラリ\n\n\n\n流体力学\n\n数値計算\n\nPython\n\n進行中\n\n\n\n完全発達した層流を扱う Python ライブラリ。厳密解、有限体積法の解、そして両者を結びつける検証をまとめている。進行中。\n\n\n\n2026/12/22\n\n\n\n\n\n\n\n\n\n\n時間平均 ESPI による共振モードの可視化\n\n\n\n実験物理\n\n光学\n\n振動\n\nLabVIEW\n\n\n\n2025 年夏、ウィットマンカレッジでの研究。電子スペックルパターン干渉法で金属半球・ヴィオラ・ドラムヘッドの振動モードを撮像。\n\n\n\n2025/08/04\n\n\n\n\n\n\n一致なし"
   },
   {
     "objectID": "projects/espi-resonant-modes.html",
@@ -327,5 +131,201 @@
     "title": "Visualizing Resonant Modes with Time-Averaged ESPI",
     "section": "References",
     "text": "References\n\nM. C. Horne, “Measuring Resonances of Guitar Top Plates at Various Stages of Fabrication,” senior thesis, Whitman College (2022).\nT. R. Moore and J. J. Skubal, “Time-averaged electronic speckle pattern interferometry in the presence of ambient motion. Part I. Theory and experiments,” Applied Optics 47(25), 4640–4648 (2008). doi:10.1364/AO.47.004640"
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "Download CV (PDF)"
+  },
+  {
+    "objectID": "about.html#background",
+    "href": "about.html#background",
+    "title": "About",
+    "section": "Background",
+    "text": "Background\nI am a mechanical engineering student at Washington University in St. Louis, with a minor in statistics. Before that, I majored in physics and minored in economics at Whitman College. My experience spans experimental physics, optical interferometry and vibration analysis, as well as software engineering and business analysis in industry."
+  },
+  {
+    "objectID": "about.html#education",
+    "href": "about.html#education",
+    "title": "About",
+    "section": "Education",
+    "text": "Education\n\n\n\n\n\n\n\nPeriod\nDegree / Institution\n\n\n\n\nExpected May 2028\nB.S. in Mechanical Engineering, minor in Statistics, Washington University in St. Louis (GPA 4.00/4.0)\n\n\n2023–2026\nB.A. in Physics, minor in Economics, Whitman College, Walla Walla, WA (degree conferral expected May 2028; GPA 3.81/4.0; magna cum laude, expected May 2028; Academic Distinction for five consecutive semesters)"
+  },
+  {
+    "objectID": "about.html#experience",
+    "href": "about.html#experience",
+    "title": "About",
+    "section": "Experience",
+    "text": "Experience\n\nBusiness Development and Analysis Intern — CADDi Inc.\nTokyo, Japan · Summer 2026\n\nAnalyzed bottlenecks in the manufacturing industry — supply chains, miscommunication between sectors, and the resulting waste of resources and time.\nDesigned a new business plan, including cost and revenue analysis, and presented it to the company’s management.\n\n\n\nSoftware Engineer Intern — GA Technologies\nTokyo, Japan · Summer 2026\n\nCoded 3 new projects for software supporting M&A processes; debugged code based on daily feedback.\nPrototyped cost and customer analysis models in Ruby, R, and Python.\n\n\n\nESPI Lab Research Assistant — Whitman College\nWalla Walla, WA · Summer 2025\n\nBuilt and characterized a time-averaged ESPI (electronic speckle pattern interferometry) setup with LabVIEW and NI MAX acquisition to image the vibration modes of a metal hemisphere, a viola top plate, and a snare drumhead, with a preliminary test on a piano soundboard.\nCalibrated the reference-mirror piezo (about 58.1 nm/V) by fringe counting and bounded the laser coherence length (at least 2.5 m) so that large objects could be imaged.\nDerived the optimal piezo drive from the Moore–Skubal condition; the best experimental drive was about twice the prediction, and I proposed three testable explanations.\nRecorded 1,000+ interferogram images, identified nine hemisphere resonances (64–1614 Hz), and compared them with a collaborator’s COMSOL model (the four highest matched modes agreed within 10%).\nPresented the results at the Whitman College Undergraduate Conference and wrote a technical report (project page).\n\n\n\nJapanese Tutor — Whitman College\nWalla Walla, WA · 09/2024 – 05/2026\n\nTutored 20+ students in spoken Japanese and in building an intuitive understanding of complex grammar.\nTook part in cultural exchange events, volunteering in a sister-city high school exchange program."
+  },
+  {
+    "objectID": "about.html#leadership",
+    "href": "about.html#leadership",
+    "title": "About",
+    "section": "Leadership",
+    "text": "Leadership\n\nMen’s Soccer — Whitman College\nWalla Walla, WA · 09/2023 – 11/2025\n\nPlayed NCAA Division III varsity soccer, balancing 20+ hours per week of practice, travel, and games with a full academic course load.\nWon the Northwest Conference and qualified for the NCAA D3 Men’s Soccer National Tournament in the 2025/26 season."
+  },
+  {
+    "objectID": "about.html#skills",
+    "href": "about.html#skills",
+    "title": "About",
+    "section": "Skills",
+    "text": "Skills\n\nEngineering: SolidWorks CAD (parts and assemblies), manual machining (mill and end mills), statics and dynamics, thermo-fluids, ODE/PDE modeling\nProgramming & software: Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office Suite\nExperimental: ESPI interferometry, laser and optical alignment, piezo calibration, acoustic excitation, circuit assembly, oscilloscopes\nLaboratory — chemistry: basic wet chemistry, titration techniques\nEconomics: cost and revenue analysis, business planning, intermediate microeconomics and macroeconomics\nLanguages: Japanese (native), English (professional), German (elementary)"
+  },
+  {
+    "objectID": "about.html#interests",
+    "href": "about.html#interests",
+    "title": "About",
+    "section": "Interests",
+    "text": "Interests\nMechanical engineering, materials engineering, financial analysis, and business operations."
+  },
+  {
+    "objectID": "about.html#contact",
+    "href": "about.html#contact",
+    "title": "About",
+    "section": "Contact",
+    "text": "Contact\n\nEmail: hikida@wustl.edu\nGitHub: takahiro-h16\nLinkedIn: takahiro-hikida-92223135a"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "A running list of things I am building.\n\n\n\n\n\n\n\n\n\n\n\n\n\nLaminar Flow Library\n\n\n\nFluid mechanics\n\nNumerical methods\n\nPython\n\nIn progress\n\n\n\nA Python library of fully developed laminar flows — exact solutions, finite-volume solutions, and the checks that tie them together. Work in progress.\n\n\n\nDec 22, 2026\n\n\n\n\n\n\n\n\n\n\nVisualizing Resonant Modes with Time-Averaged ESPI\n\n\n\nExperimental physics\n\nOptics\n\nVibration\n\nLabVIEW\n\n\n\nSummer 2025 research at Whitman College — imaging the vibration modes of a metal hemisphere, a viola, and a drumhead with electronic speckle pattern interferometry.\n\n\n\nAug 4, 2025\n\n\n\n\n\n\nNo matching items"
+  },
+  {
+    "objectID": "projects/laminar-flow-library.html",
+    "href": "projects/laminar-flow-library.html",
+    "title": "Laminar Flow Library",
+    "section": "",
+    "text": "Takahiro Hikida | Independent project · Fall 2026 – present"
+  },
+  {
+    "objectID": "projects/laminar-flow-library.html#goal-and-assumptions",
+    "href": "projects/laminar-flow-library.html#goal-and-assumptions",
+    "title": "Laminar Flow Library",
+    "section": "1. Goal and assumptions",
+    "text": "1. Goal and assumptions\nDrag and lift on a body come from the flow around it, so before predicting forces I started by building and verifying the simplest flows that have exact solutions: fully developed laminar flow in channels, pipes, and annuli, and classical potential flows. My long-term goal is a tool that estimates drag and lift from the fluid, size, and shape of a body for my own build projects; the next step toward it (Section 4) is to compare potential and viscous flow past a cylinder and quantify why viscosity turns d’Alembert’s zero drag into a finite drag.\nAll flows on this page share the same assumptions:\n\ncontinuum, incompressible, Newtonian fluid with constant properties;\nlaminar, fully developed, unidirectional flow (velocity has one component and depends only on the cross-section and time);\nimpulsive start: the driving pressure gradient or wall motion is switched on at \\(t = 0\\).\n\nUnder these assumptions, the convective term vanishes exactly, and the momentum equation becomes a linear diffusion equation:\n\\[\n\\rho \\frac{\\partial u}{\\partial t} = G + \\mu \\nabla^2 u, \\qquad G = -\\frac{dp}{dx}.\n\\tag{1}\\]\nThe Reynolds number does not appear in Equation 1. It is used only to flag when the laminar solution would no longer be realistic."
+  },
+  {
+    "objectID": "projects/laminar-flow-library.html#flows",
+    "href": "projects/laminar-flow-library.html#flows",
+    "title": "Laminar Flow Library",
+    "section": "2. Flows",
+    "text": "2. Flows\n\n2.1 Pipe flow: start-up from rest\n\n\n\nWater in a 10 mm pipe, mean velocity 1 cm/s. Left: velocity profile (numerical, orange; steady exact solution, dashed). Middle: side view with dye lines. Right: cross-section.\n\n\n2.2 Taylor–Couette flow: spin-up of the inner cylinder\n\n\n\nWater between cylinders of radius 20 mm and 25 mm; the inner cylinder starts rotating at 0.5 rad/s. Right: top view with dye lines released along a radius.\n\n\n2.3 Potential flow around a cylinder: sweeping the circulation\n\n\n\nEach frame is a separate steady solution, not a time evolution. As the clockwise circulation grows, the two stagnation points move together, merge at \\(|\\Gamma| = 4\\pi U a\\), and leave the surface."
+  },
+  {
+    "objectID": "projects/laminar-flow-library.html#verification",
+    "href": "projects/laminar-flow-library.html#verification",
+    "title": "Laminar Flow Library",
+    "section": "3. Verification",
+    "text": "3. Verification\nThe finite-volume solution is compared with the exact or series solution of the same equations.\n\n3.1 Friction factor\nThe Darcy friction factor \\(f\\) and the Reynolds number based on the hydraulic diameter \\(D_h\\) give a constant \\(f\\,Re\\) for each laminar cross-section.\n\n\n\nTable 1: \\(f\\,Re_{D_h}\\) for laminar flow. Exact = closed form (pipe, plates) or series solution (duct). Numerical = finite-volume solution.\n\n\n\n\n\n\n\n\n\n\n\n\n\nGeometry\n\\(W/H\\)\n\\(f\\,Re\\) (exact)\n\\(f\\,Re\\) (numerical)\ngrid\nknown exact limit\n\n\n\n\nCircular pipe\n–\n64.000\n63.984\n64 cells\n64\n\n\nParallel plates\n–\n96.000\n95.953\n64 cells\n96\n\n\nRectangular duct\n1\n56.908\n56.695\n\\(32 \\times 32\\)\n–\n\n\nRectangular duct\n2\n62.192\n62.039\n\\(32 \\times 64\\)\n–\n\n\nRectangular duct\n4\n72.931\n72.774\n\\(32 \\times 128\\)\n–\n\n\nRectangular duct\n8\n82.339\n82.170\n\\(32 \\times 256\\)\n–\n\n\nRectangular duct\n16\n88.525\n88.349\n\\(32 \\times 512\\)\n–\n\n\nRectangular duct\n\\(10^4\\) (\\(\\approx \\infty\\))\n95.987\n–\n–\n96\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 1: \\(f\\,Re\\) of a rectangular duct approaches the parallel-plate value 96 as the aspect ratio grows.\n\n\n\n\n\n3.2 Grid convergence and transient error\n\n\n\nTable 2: Errors are \\(\\max\\lvert u_\\text{numerical} - u_\\text{exact}\\rvert\\) divided by the maximum of the steady solution. Transient errors compare the impulsive start with the eigenfunction-series exact solution over all saved frames. For the duct, \\(n\\) is the number of cells across the short side.\n\n\n\n\n\n\n\n\n\n\n\nCase\nsteady error, coarsest → finest grid\nobserved order\ntransient max error (grid, steps)\n\n\n\n\nPlane Poiseuille\n\\(3.91 \\times 10^{-3}\\) → \\(1.53 \\times 10^{-5}\\) (\\(n = 16\\)–\\(256\\))\n2.00\n\\(2.4 \\times 10^{-4}\\) (\\(n = 64\\), 4000 steps)\n\n\nPipe (Hagen-Poiseuille)\n\\(9.77 \\times 10^{-4}\\) → \\(3.81 \\times 10^{-6}\\) (\\(n = 16\\)–\\(256\\))\n2.00\n\\(1.0 \\times 10^{-4}\\) (\\(n = 64\\), 4000 steps)\n\n\nAnnulus, axial (moving core)\n\\(1.65 \\times 10^{-3}\\) → \\(6.91 \\times 10^{-6}\\) (\\(n = 16\\)–\\(256\\))\n1.98\n\\(2.2 \\times 10^{-3}\\) (\\(n = 64\\), 4000 steps)\n\n\nCircular Couette\n\\(1.66 \\times 10^{-4}\\) → \\(6.61 \\times 10^{-7}\\) (\\(n = 16\\)–\\(256\\))\n1.99\n\\(2.1 \\times 10^{-3}\\) (\\(n = 64\\), 4000 steps)\n\n\nRotating container\n\\(1.73 \\times 10^{-15}\\) → \\(5.65 \\times 10^{-14}\\) (\\(n = 16\\)–\\(256\\))\nexact to round-off\n\\(2.7 \\times 10^{-3}\\) (\\(n = 64\\), 4000 steps)\n\n\nSquare duct\n\\(2.40 \\times 10^{-2}\\) → \\(4.09 \\times 10^{-4}\\) (\\(n = 8\\)–\\(64\\))\n1.96\n\\(7.2 \\times 10^{-4}\\) (\\(n = 48\\), 4000 steps)\n\n\n\n\n\n\n\n\n\n\n\n\nFigure 2: Steady error versus grid spacing. All cases follow the expected second-order slope.\n\n\n\nThe error falls as \\(h^2\\) because the spatial discretization uses second-order central differences, so halving the cell size reduces the error by a factor of four. The rotating container (rigid-body rotation, \\(v_\\theta = \\Omega r\\)) is reproduced to round-off because its exact profile is linear in \\(r\\), and a second-order scheme with linear ghost-cell extrapolation has no truncation error for a linear profile — the same reason plane Couette flow is exact."
+  },
+  {
+    "objectID": "projects/laminar-flow-library.html#next-step",
+    "href": "projects/laminar-flow-library.html#next-step",
+    "title": "Laminar Flow Library",
+    "section": "4. Next step",
+    "text": "4. Next step\nResearch 1: viscous flow around a circular cylinder (CFD) compared with the potential-flow solution in Section 2.3 — surface pressure, separation, and why the drag is not zero."
+  },
+  {
+    "objectID": "projects/laminar-flow-library.html#methods",
+    "href": "projects/laminar-flow-library.html#methods",
+    "title": "Laminar Flow Library",
+    "section": "5. Methods",
+    "text": "5. Methods\n\nFinite-volume discretization on cell centres, ghost cells for the walls (second order in space).\nCrank–Nicolson time stepping with backward-Euler start-up steps for the impulsive start.\nExact transient solutions by eigenfunction expansion: sine series (plates), Bessel \\(J_0\\) (pipe), \\(J_1\\) (rotating container), \\(J_m\\)–\\(Y_m\\) combinations (annulus), and a double sine series (rectangular duct).\nSteady rectangular-duct solution as a single \\(\\cosh\\) series.\nPotential flow by superposition of complex potentials.\nAutomated tests (pytest): 196 tests covering exact solutions, observed order of accuracy, time-step dependence, limits, and force balances.\n\n\n\n\n\n\n\nImplemented with Claude Code (Anthropic). Physics decisions, verification design, and interpretation are my own."
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Takahiro Hikida",
+    "section": "",
+    "text": "I’m a mechanical engineering student, minoring in statistics, at Washington University in St. Louis, where I joined through a 3-2 program after studying physics and economics at Whitman College. Growing up around engineers and people in finance, I saw early that what gets built depends not only on physics, but on cost, capital, and scale. My goal is to work across that whole range, from how a single component behaves to how factories and industries decide what to make."
+  },
+  {
+    "objectID": "index.html#hello",
+    "href": "index.html#hello",
+    "title": "Takahiro Hikida",
+    "section": "",
+    "text": "I’m a mechanical engineering student, minoring in statistics, at Washington University in St. Louis, where I joined through a 3-2 program after studying physics and economics at Whitman College. Growing up around engineers and people in finance, I saw early that what gets built depends not only on physics, but on cost, capital, and scale. My goal is to work across that whole range, from how a single component behaves to how factories and industries decide what to make."
+  },
+  {
+    "objectID": "index.html#where-to-go-next",
+    "href": "index.html#where-to-go-next",
+    "title": "Takahiro Hikida",
+    "section": "Where to go next",
+    "text": "Where to go next\n\nProjects — what I am building right now.\nAbout — education, experience, skills, and a downloadable CV."
+  },
+  {
+    "objectID": "ja/about.html",
+    "href": "ja/about.html",
+    "title": "プロフィール",
+    "section": "",
+    "text": "CV をダウンロード（PDF・英語）"
+  },
+  {
+    "objectID": "ja/about.html#経歴",
+    "href": "ja/about.html#経歴",
+    "title": "プロフィール",
+    "section": "経歴",
+    "text": "経歴\nワシントン大学セントルイス校で機械工学（学士課程）と統計学（副専攻）を学んでいます。前所属の ウィットマンカレッジでは物理学を専攻、経済学を副専攻しました。光干渉計測や振動解析といった実験物理に加え、 企業でのソフトウェア開発やビジネス分析の経験があります。"
+  },
+  {
+    "objectID": "ja/about.html#学歴",
+    "href": "ja/about.html#学歴",
+    "title": "プロフィール",
+    "section": "学歴",
+    "text": "学歴\n\n\n\n\n\n\n\n期間\n学位・学校\n\n\n\n\n2028 年 5 月 卒業予定\n機械工学学士（B.S.）、統計学副専攻、ワシントン大学セントルイス校（ミズーリ州セントルイス）（GPA 4.00/4.0）\n\n\n2023–2026\n物理学学士（B.A.）、経済学副専攻、ウィットマンカレッジ（ワシントン州ワラワラ）（学位授与は 2028 年 5 月予定、GPA 3.81/4.0、magna cum laude（2028 年 5 月授与予定）、5 学期連続で Academic Distinction）"
+  },
+  {
+    "objectID": "ja/about.html#職歴",
+    "href": "ja/about.html#職歴",
+    "title": "プロフィール",
+    "section": "職歴",
+    "text": "職歴\n\n事業開発・分析インターン — キャディ株式会社\n東京 · 2026 年夏\n\n製造業におけるボトルネック（サプライチェーン、部門間のコミュニケーション不全、 それに伴う資源と時間の浪費）を分析。\nコスト・収益分析を含む新規事業計画を立案し、経営陣にプレゼンテーション。\n\n\n\nソフトウェアエンジニアインターン — 株式会社GA technologies\n東京 · 2026 年夏\n\nM&A プロセスを支援するソフトウェアで、新規プロジェクト 3 件の開発を担当。 日々のフィードバックをもとにデバッグを行う。\nRuby・R・Python でコスト分析・顧客分析モデルのプロトタイプを作成。\n\n\n\nESPI 研究室 リサーチアシスタント — ウィットマンカレッジ\nワシントン州ワラワラ · 2025 年夏\n\n時間平均 ESPI（電子スペックルパターン干渉法）の装置を組み立てて特性を評価し、 LabVIEW と NI MAX で、金属半球・ヴィオラの表板・スネアドラムの膜の振動モードを撮影。 ピアノの響板でも予備的な測定を実施。\n干渉縞を数えて参照ミラーのピエゾを較正（約 58.1 nm/V）し、レーザーの可干渉距離が 2.5 m 以上あることを確認して、大きな対象物の撮影を可能にした。\nMoore–Skubal の条件からピエゾの最適な駆動を導出。実験で最もよかった駆動は予測の 約 2 倍で、その原因について検証可能な 3 つの仮説を提示。\n干渉画像を 1,000 枚以上撮影し、半球の共振を 9 つ（64–1614 Hz）特定。共同研究者の COMSOL モデルと比較し、対応がついた上位 4 モードは 10% 以内で一致。\nWhitman College Undergraduate Conference で発表し、技術レポートを執筆 （プロジェクトページ）。\n\n\n\n日本語チューター — ウィットマンカレッジ\nワシントン州ワラワラ · 2024 年 9 月 – 2026 年 5 月\n\n20 名以上の学生に、日本語の会話練習と文法の直感的な理解をサポート。\n文化交流イベントに参加し、姉妹都市の高校交流プログラムでボランティア。"
+  },
+  {
+    "objectID": "ja/about.html#リーダーシップ",
+    "href": "ja/about.html#リーダーシップ",
+    "title": "プロフィール",
+    "section": "リーダーシップ",
+    "text": "リーダーシップ\n\n男子サッカー部 — ウィットマンカレッジ\nワシントン州ワラワラ · 2023 年 9 月 – 2025 年 11 月\n\nNCAA Division III のサッカー部でプレー。週 20 時間以上の練習・遠征・試合と学業を両立。\n2025/26 シーズンに Northwest Conference で優勝し、NCAA D3 全国大会に出場。"
+  },
+  {
+    "objectID": "ja/about.html#スキル",
+    "href": "ja/about.html#スキル",
+    "title": "プロフィール",
+    "section": "スキル",
+    "text": "スキル\n\n工学: SolidWorks による CAD（部品・アセンブリ）、フライス盤とエンドミルでの加工、 静力学・動力学、熱流体、常微分・偏微分方程式によるモデル化\nプログラミング・ソフトウェア: Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office\n実験: 干渉計測（ESPI）、レーザー・光学系のアライメント、ピエゾの較正、音響加振、 回路組立、オシロスコープ\n実験（化学）: 基礎的なウェットケミストリー、滴定\n経済: コスト・収益分析、事業計画、中級ミクロ経済学・マクロ経済学\n言語: 日本語（ネイティブ）、英語（ビジネス）、ドイツ語（初級）"
+  },
+  {
+    "objectID": "ja/about.html#関心分野",
+    "href": "ja/about.html#関心分野",
+    "title": "プロフィール",
+    "section": "関心分野",
+    "text": "関心分野\n機械工学、材料工学、財務分析、事業運営。"
+  },
+  {
+    "objectID": "ja/about.html#連絡先",
+    "href": "ja/about.html#連絡先",
+    "title": "プロフィール",
+    "section": "連絡先",
+    "text": "連絡先\n\nメール: hikida@wustl.edu\nGitHub: takahiro-h16\nLinkedIn: takahiro-hikida-92223135a"
+  },
+  {
+    "objectID": "ja/projects/espi-resonant-modes.html",
+    "href": "ja/projects/espi-resonant-modes.html",
+    "title": "時間平均 ESPI による共振モードの可視化",
+    "section": "",
+    "text": "Takahiro Hikida | 指導教員: Dr. Kurt Hoffman ウィットマンカレッジ物理学科 サマーリサーチ · 2025 年 6 月–8 月"
+  },
+  {
+    "objectID": "ja/projects/espi-resonant-modes.html#要旨",
+    "href": "ja/projects/espi-resonant-modes.html#要旨",
+    "title": "時間平均 ESPI による共振モードの可視化",
+    "section": "要旨",
+    "text": "要旨\n電子スペックルパターン干渉法（ESPI）を用いて、音響的に加振した物体の振動パターンを、 サイズと複雑さの順に可視化しました。対象は金属板（装置の特性評価）、金属半球、 ヴィオラの表板、スネアドラムのヘッド、そして予備実験としてピアノの響板です。 撮像の前に、レーザーのコヒーレンス長の下限を見積もり、参照ミラーのピエゾを較正し、 Moore と Skubal が導いた最適条件 \\(\\gamma T = 2.32\\) からピエゾの駆動条件を見積もりました。 半球では 64–1614 Hz に 9 つの共振が見られ、2 通りの設置で共通して観測された 6 つのうち 5 つは 3 Hz 以内で一致しました。有限要素（COMSOL）モデルと対応づけられた共振のうち、高次の 4 つは 10% 以内で一致した一方、最低次のシェルモードは 78% ずれていました。 ヴィオラでは約 200–1000 Hz のすべての周波数でパターンが見え、特に 9 つの周波数付近で強く応答しました。 駒の張力を変えても、再現性のある周波数シフトは見られませんでした。 ドラムヘッドは 0.1 V 前後の弱い駆動が必要で、非対称なモードを示しました。これはヘッドの張力が不均一であることと整合します。\n\n\n\n金属半球の共振モード（990.2 Hz、縦置き）"
   }
 ]
