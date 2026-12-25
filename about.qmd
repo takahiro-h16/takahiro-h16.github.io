@@ -6,8 +6,8 @@ title: "About"
 
 ## Background
 
-I am a mechanical engineering student at Washington University in St. Louis
-(B.S. and M.S.), with a minor in statistics. Before that, I majored in physics
+I am a mechanical engineering student at Washington University in St. Louis,
+with a minor in statistics. Before that, I majored in physics
 and minored in economics at Whitman College. My
 experience spans experimental physics, optical interferometry and vibration
 analysis, as well as software engineering and business analysis in industry.
@@ -16,9 +16,8 @@ analysis, as well as software engineering and business analysis in industry.
 
 | Period | Degree / Institution |
 |--------|----------------------|
-| Expected May 2029 | M.S. in Mechanical Engineering, Washington University in St. Louis |
-| Expected May 2028 | B.S. in Mechanical Engineering, minor in Statistics, Washington University in St. Louis |
-| 2023–2026 | B.A. in Physics, minor in Economics, Whitman College, Walla Walla, WA (degree conferral expected May 2028; GPA 3.81/4.0, magna cum laude) |
+| Expected May 2028 | B.S. in Mechanical Engineering, minor in Statistics, Washington University in St. Louis (GPA 4.00/4.0) |
+| 2023–2026 | B.A. in Physics, minor in Economics, Whitman College, Walla Walla, WA (degree conferral expected May 2028; GPA 3.81/4.0; *magna cum laude*, expected May 2028; Academic Distinction for five consecutive semesters) |
 
 : {tbl-colwidths="[25,75]"}
 
@@ -45,14 +44,21 @@ analysis, as well as software engineering and business analysis in industry.
 
 *Walla Walla, WA · Summer 2025*
 
-- Used wave interference to analyze microscopic vibrations of acoustic instruments.
-- Optimized the lab's ESPI (Electronic Speckle Pattern Interferometry) setup by
-  calculating the optimal oscillation frequency and amplitude of a piezo-attached mirror.
-- Processed 1,000+ data points and images in LabVIEW, comparing theoretical
-  predictions with experimental results; identified resonance frequencies and
-  vibration mode patterns of instruments such as violas and pianos.
-- Authored a 10-page technical report with error analysis and conclusions, and
-  presented the findings.
+- Built and characterized a time-averaged ESPI (electronic speckle pattern
+  interferometry) setup with LabVIEW and NI MAX acquisition to image the vibration
+  modes of a metal hemisphere, a viola top plate, and a snare drumhead, with a
+  preliminary test on a piano soundboard.
+- Calibrated the reference-mirror piezo (about 58.1 nm/V) by fringe counting and
+  bounded the laser coherence length (at least 2.5 m) so that large objects could
+  be imaged.
+- Derived the optimal piezo drive from the Moore–Skubal condition; the best
+  experimental drive was about twice the prediction, and I proposed three testable
+  explanations.
+- Recorded 1,000+ interferogram images, identified nine hemisphere resonances
+  (64–1614 Hz), and compared them with a collaborator's COMSOL model (the four
+  highest matched modes agreed within 10%).
+- Presented the results at the Whitman College Undergraduate Conference and wrote
+  a technical report ([project page](projects/espi-resonant-modes.qmd)).
 
 ### Japanese Tutor — Whitman College
 
@@ -76,10 +82,14 @@ analysis, as well as software engineering and business analysis in industry.
 
 ## Skills
 
+- **Engineering:** SolidWorks CAD (parts and assemblies), manual machining (mill
+  and end mills), statics and dynamics, thermo-fluids, ODE/PDE modeling
 - **Programming & software:** Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office Suite
-- **Laboratory — physics:** interferometry (ESPI), laser alignment, optical setup
-  optimization, acoustic excitation, circuit design and assembly, oscilloscope operation
+- **Experimental:** ESPI interferometry, laser and optical alignment, piezo
+  calibration, acoustic excitation, circuit assembly, oscilloscopes
 - **Laboratory — chemistry:** basic wet chemistry, titration techniques
+- **Economics:** cost and revenue analysis, business planning, intermediate
+  microeconomics and macroeconomics
 - **Languages:** Japanese (native), English (professional), German (elementary)
 
 ## Interests
