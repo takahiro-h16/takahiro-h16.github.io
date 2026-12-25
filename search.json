@@ -74,21 +74,21 @@
     "href": "about.html#background",
     "title": "About",
     "section": "Background",
-    "text": "Background\nI am a mechanical engineering student at Washington University in St. Louis (B.S. and M.S.), with a minor in statistics. Before that, I majored in physics and minored in economics at Whitman College. My experience spans experimental physics, optical interferometry and vibration analysis, as well as software engineering and business analysis in industry."
+    "text": "Background\nI am a mechanical engineering student at Washington University in St. Louis, with a minor in statistics. Before that, I majored in physics and minored in economics at Whitman College. My experience spans experimental physics, optical interferometry and vibration analysis, as well as software engineering and business analysis in industry."
   },
   {
     "objectID": "about.html#education",
     "href": "about.html#education",
     "title": "About",
     "section": "Education",
-    "text": "Education\n\n\n\n\n\n\n\nPeriod\nDegree / Institution\n\n\n\n\nExpected May 2029\nM.S. in Mechanical Engineering, Washington University in St. Louis\n\n\nExpected May 2028\nB.S. in Mechanical Engineering, minor in Statistics, Washington University in St. Louis\n\n\n2023–2026\nB.A. in Physics, minor in Economics, Whitman College, Walla Walla, WA (degree conferral expected May 2028; GPA 3.81/4.0, magna cum laude)"
+    "text": "Education\n\n\n\n\n\n\n\nPeriod\nDegree / Institution\n\n\n\n\nExpected May 2028\nB.S. in Mechanical Engineering, minor in Statistics, Washington University in St. Louis (GPA 4.00/4.0)\n\n\n2023–2026\nB.A. in Physics, minor in Economics, Whitman College, Walla Walla, WA (degree conferral expected May 2028; GPA 3.81/4.0; magna cum laude, expected May 2028; Academic Distinction for five consecutive semesters)"
   },
   {
     "objectID": "about.html#experience",
     "href": "about.html#experience",
     "title": "About",
     "section": "Experience",
-    "text": "Experience\n\nBusiness Development and Analysis Intern — CADDi Inc.\nTokyo, Japan · Summer 2026\n\nAnalyzed bottlenecks in the manufacturing industry — supply chains, miscommunication between sectors, and the resulting waste of resources and time.\nDesigned a new business plan, including cost and revenue analysis, and presented it to the company’s management.\n\n\n\nSoftware Engineer Intern — GA Technologies\nTokyo, Japan · Summer 2026\n\nCoded 3 new projects for software supporting M&A processes; debugged code based on daily feedback.\nPrototyped cost and customer analysis models in Ruby, R, and Python.\n\n\n\nESPI Lab Research Assistant — Whitman College\nWalla Walla, WA · Summer 2025\n\nUsed wave interference to analyze microscopic vibrations of acoustic instruments.\nOptimized the lab’s ESPI (Electronic Speckle Pattern Interferometry) setup by calculating the optimal oscillation frequency and amplitude of a piezo-attached mirror.\nProcessed 1,000+ data points and images in LabVIEW, comparing theoretical predictions with experimental results; identified resonance frequencies and vibration mode patterns of instruments such as violas and pianos.\nAuthored a 10-page technical report with error analysis and conclusions, and presented the findings.\n\n\n\nJapanese Tutor — Whitman College\nWalla Walla, WA · 09/2024 – 05/2026\n\nTutored 20+ students in spoken Japanese and in building an intuitive understanding of complex grammar.\nTook part in cultural exchange events, volunteering in a sister-city high school exchange program."
+    "text": "Experience\n\nBusiness Development and Analysis Intern — CADDi Inc.\nTokyo, Japan · Summer 2026\n\nAnalyzed bottlenecks in the manufacturing industry — supply chains, miscommunication between sectors, and the resulting waste of resources and time.\nDesigned a new business plan, including cost and revenue analysis, and presented it to the company’s management.\n\n\n\nSoftware Engineer Intern — GA Technologies\nTokyo, Japan · Summer 2026\n\nCoded 3 new projects for software supporting M&A processes; debugged code based on daily feedback.\nPrototyped cost and customer analysis models in Ruby, R, and Python.\n\n\n\nESPI Lab Research Assistant — Whitman College\nWalla Walla, WA · Summer 2025\n\nBuilt and characterized a time-averaged ESPI (electronic speckle pattern interferometry) setup with LabVIEW and NI MAX acquisition to image the vibration modes of a metal hemisphere, a viola top plate, and a snare drumhead, with a preliminary test on a piano soundboard.\nCalibrated the reference-mirror piezo (about 58.1 nm/V) by fringe counting and bounded the laser coherence length (at least 2.5 m) so that large objects could be imaged.\nDerived the optimal piezo drive from the Moore–Skubal condition; the best experimental drive was about twice the prediction, and I proposed three testable explanations.\nRecorded 1,000+ interferogram images, identified nine hemisphere resonances (64–1614 Hz), and compared them with a collaborator’s COMSOL model (the four highest matched modes agreed within 10%).\nPresented the results at the Whitman College Undergraduate Conference and wrote a technical report (project page).\n\n\n\nJapanese Tutor — Whitman College\nWalla Walla, WA · 09/2024 – 05/2026\n\nTutored 20+ students in spoken Japanese and in building an intuitive understanding of complex grammar.\nTook part in cultural exchange events, volunteering in a sister-city high school exchange program."
   },
   {
     "objectID": "about.html#leadership",
@@ -102,7 +102,7 @@
     "href": "about.html#skills",
     "title": "About",
     "section": "Skills",
-    "text": "Skills\n\nProgramming & software: Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office Suite\nLaboratory — physics: interferometry (ESPI), laser alignment, optical setup optimization, acoustic excitation, circuit design and assembly, oscilloscope operation\nLaboratory — chemistry: basic wet chemistry, titration techniques\nLanguages: Japanese (native), English (professional), German (elementary)"
+    "text": "Skills\n\nEngineering: SolidWorks CAD (parts and assemblies), manual machining (mill and end mills), statics and dynamics, thermo-fluids, ODE/PDE modeling\nProgramming & software: Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office Suite\nExperimental: ESPI interferometry, laser and optical alignment, piezo calibration, acoustic excitation, circuit assembly, oscilloscopes\nLaboratory — chemistry: basic wet chemistry, titration techniques\nEconomics: cost and revenue analysis, business planning, intermediate microeconomics and macroeconomics\nLanguages: Japanese (native), English (professional), German (elementary)"
   },
   {
     "objectID": "about.html#interests",
@@ -151,21 +151,21 @@
     "href": "ja/about.html#経歴",
     "title": "プロフィール",
     "section": "経歴",
-    "text": "経歴\nワシントン大学セントルイス校で機械工学（学士・修士）と統計学（副専攻）を学んでいます。前所属の ウィットマンカレッジでは物理学を専攻、経済学を副専攻しました。光干渉計測や振動解析といった実験物理に加え、 企業でのソフトウェア開発やビジネス分析の経験があります。"
+    "text": "経歴\nワシントン大学セントルイス校で機械工学（学士課程）と統計学（副専攻）を学んでいます。前所属の ウィットマンカレッジでは物理学を専攻、経済学を副専攻しました。光干渉計測や振動解析といった実験物理に加え、 企業でのソフトウェア開発やビジネス分析の経験があります。"
   },
   {
     "objectID": "ja/about.html#学歴",
     "href": "ja/about.html#学歴",
     "title": "プロフィール",
     "section": "学歴",
-    "text": "学歴\n\n\n\n\n\n\n\n期間\n学位・学校\n\n\n\n\n2029 年 5 月 修了予定\n機械工学修士（M.S.）、ワシントン大学セントルイス校（ミズーリ州セントルイス）\n\n\n2028 年 5 月 卒業予定\n機械工学学士（B.S.）、統計学副専攻、ワシントン大学セントルイス校（ミズーリ州セントルイス）\n\n\n2023–2026\n物理学学士（B.A.）、経済学副専攻、ウィットマンカレッジ（ワシントン州ワラワラ）（学位授与は 2028 年 5 月予定、GPA 3.81/4.0、magna cum laude）"
+    "text": "学歴\n\n\n\n\n\n\n\n期間\n学位・学校\n\n\n\n\n2028 年 5 月 卒業予定\n機械工学学士（B.S.）、統計学副専攻、ワシントン大学セントルイス校（ミズーリ州セントルイス）（GPA 4.00/4.0）\n\n\n2023–2026\n物理学学士（B.A.）、経済学副専攻、ウィットマンカレッジ（ワシントン州ワラワラ）（学位授与は 2028 年 5 月予定、GPA 3.81/4.0、magna cum laude（2028 年 5 月授与予定）、5 学期連続で Academic Distinction）"
   },
   {
     "objectID": "ja/about.html#職歴",
     "href": "ja/about.html#職歴",
     "title": "プロフィール",
     "section": "職歴",
-    "text": "職歴\n\n事業開発・分析インターン — キャディ株式会社\n東京 · 2026 年夏\n\n製造業におけるボトルネック（サプライチェーン、部門間のコミュニケーション不全、 それに伴う資源と時間の浪費）を分析。\nコスト・収益分析を含む新規事業計画を立案し、経営陣にプレゼンテーション。\n\n\n\nソフトウェアエンジニアインターン — 株式会社GA technologies\n東京 · 2026 年夏\n\nM&A プロセスを支援するソフトウェアで、新規プロジェクト 3 件の開発を担当。 日々のフィードバックをもとにデバッグを行う。\nRuby・R・Python でコスト分析・顧客分析モデルのプロトタイプを作成。\n\n\n\nESPI 研究室 リサーチアシスタント — ウィットマンカレッジ\nワシントン州ワラワラ · 2025 年夏\n\n波の干渉を利用して、楽器の微小振動を解析。\nピエゾ素子付きミラーの最適な振動周波数・振幅を計算し、研究室の ESPI（電子スペックルパターン干渉法）装置を最適化。\nLabVIEW で 1,000 点以上のデータと画像を処理し、理論予測と実験結果を比較。 ヴィオラやピアノなどの共振周波数と振動モードを特定。\n誤差解析と結論をまとめた 10 ページの技術レポートを執筆し、成果を発表。\n\n\n\n日本語チューター — ウィットマンカレッジ\nワシントン州ワラワラ · 2024 年 9 月 – 2026 年 5 月\n\n20 名以上の学生に、日本語の会話練習と文法の直感的な理解をサポート。\n文化交流イベントに参加し、姉妹都市の高校交流プログラムでボランティア。"
+    "text": "職歴\n\n事業開発・分析インターン — キャディ株式会社\n東京 · 2026 年夏\n\n製造業におけるボトルネック（サプライチェーン、部門間のコミュニケーション不全、 それに伴う資源と時間の浪費）を分析。\nコスト・収益分析を含む新規事業計画を立案し、経営陣にプレゼンテーション。\n\n\n\nソフトウェアエンジニアインターン — 株式会社GA technologies\n東京 · 2026 年夏\n\nM&A プロセスを支援するソフトウェアで、新規プロジェクト 3 件の開発を担当。 日々のフィードバックをもとにデバッグを行う。\nRuby・R・Python でコスト分析・顧客分析モデルのプロトタイプを作成。\n\n\n\nESPI 研究室 リサーチアシスタント — ウィットマンカレッジ\nワシントン州ワラワラ · 2025 年夏\n\n時間平均 ESPI（電子スペックルパターン干渉法）の装置を組み立てて特性を評価し、 LabVIEW と NI MAX で、金属半球・ヴィオラの表板・スネアドラムの膜の振動モードを撮影。 ピアノの響板でも予備的な測定を実施。\n干渉縞を数えて参照ミラーのピエゾを較正（約 58.1 nm/V）し、レーザーの可干渉距離が 2.5 m 以上あることを確認して、大きな対象物の撮影を可能にした。\nMoore–Skubal の条件からピエゾの最適な駆動を導出。実験で最もよかった駆動は予測の 約 2 倍で、その原因について検証可能な 3 つの仮説を提示。\n干渉画像を 1,000 枚以上撮影し、半球の共振を 9 つ（64–1614 Hz）特定。共同研究者の COMSOL モデルと比較し、対応がついた上位 4 モードは 10% 以内で一致。\nWhitman College Undergraduate Conference で発表し、技術レポートを執筆 （プロジェクトページ）。\n\n\n\n日本語チューター — ウィットマンカレッジ\nワシントン州ワラワラ · 2024 年 9 月 – 2026 年 5 月\n\n20 名以上の学生に、日本語の会話練習と文法の直感的な理解をサポート。\n文化交流イベントに参加し、姉妹都市の高校交流プログラムでボランティア。"
   },
   {
     "objectID": "ja/about.html#リーダーシップ",
@@ -179,7 +179,7 @@
     "href": "ja/about.html#スキル",
     "title": "プロフィール",
     "section": "スキル",
-    "text": "スキル\n\nプログラミング・ソフトウェア: Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office\n実験（物理）: 干渉計測（ESPI）、レーザーアライメント、光学系の最適化、音響加振、 回路設計・組立、オシロスコープ\n実験（化学）: 基礎的なウェットケミストリー、滴定\n言語: 日本語（ネイティブ）、英語（ビジネス）、ドイツ語（初級）"
+    "text": "スキル\n\n工学: SolidWorks による CAD（部品・アセンブリ）、フライス盤とエンドミルでの加工、 静力学・動力学、熱流体、常微分・偏微分方程式によるモデル化\nプログラミング・ソフトウェア: Python, R, Ruby, LabVIEW, NI MAX, Microsoft Office\n実験: 干渉計測（ESPI）、レーザー・光学系のアライメント、ピエゾの較正、音響加振、 回路組立、オシロスコープ\n実験（化学）: 基礎的なウェットケミストリー、滴定\n経済: コスト・収益分析、事業計画、中級ミクロ経済学・マクロ経済学\n言語: 日本語（ネイティブ）、英語（ビジネス）、ドイツ語（初級）"
   },
   {
     "objectID": "ja/about.html#関心分野",
